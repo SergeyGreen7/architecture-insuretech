@@ -1,0 +1,39 @@
+schema {
+  query: Query
+}
+
+"Корневые операции чтения client-info."
+type Query {
+  "Получить клиента по идентификатору."
+  client(id: ID!): Client
+}
+
+"Клиент и связанные с ним данные."
+type Client {
+  id: ID!
+  name: String
+  age: Int
+
+  "Документы клиента."
+  documents: [Document!]!
+
+  "Родственники клиента."
+  relatives: [Relative!]!
+}
+
+"Документ клиента."
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+"Родственник клиента."
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}
